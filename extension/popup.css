@@ -1,0 +1,215 @@
+/* ─── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 340px;
+  min-height: 160px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #1a1a2e;
+  background: #f5f6fa;
+}
+
+.hidden { display: none !important; }
+
+/* ─── Header ─────────────────────────────────────────────── */
+header {
+  background: #1a1a2e;
+  padding: 10px 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon { font-size: 18px; }
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e0e6ff;
+  letter-spacing: 0.4px;
+}
+
+/* ─── Main ──────────────────────────────────────────────── */
+main { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ─── URL box ───────────────────────────────────────────── */
+.url-box {
+  background: #fff;
+  border: 1px solid #dde1f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.url-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #8890b0;
+}
+
+.url-text {
+  font-size: 12px;
+  color: #2d3250;
+  word-break: break-all;
+  line-height: 1.4;
+  max-height: 52px;
+  overflow: hidden;
+}
+
+/* ─── Scan button ───────────────────────────────────────── */
+.scan-btn {
+  width: 100%;
+  padding: 9px;
+  background: #4361ee;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.scan-btn:hover  { background: #3451d1; }
+.scan-btn:active { transform: scale(0.98); }
+.scan-btn:disabled { background: #9aa8d8; cursor: not-allowed; }
+
+/* ─── Result card ──────────────────────────────────────── */
+.result-card {
+  background: #fff;
+  border: 1px solid #dde1f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+/* Verdict badge */
+.verdict-badge {
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.verdict-safe      { background: #d1fae5; color: #065f46; }
+.verdict-suspicious { background: #fef3c7; color: #92400e; }
+.verdict-phishing  { background: #fee2e2; color: #991b1b; }
+
+/* Score ring (simple number display) */
+.score-ring {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.score-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 11px;
+  color: #8890b0;
+  font-weight: 600;
+}
+
+.score-safe       { color: #059669; }
+.score-suspicious { color: #d97706; }
+.score-phishing   { color: #dc2626; }
+
+/* ─── Reasons ──────────────────────────────────────────── */
+.reasons-section {
+  border-top: 1px solid #eef0f8;
+  padding: 10px 14px;
+}
+
+.reasons-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #8890b0;
+  margin-bottom: 6px;
+}
+
+.reasons-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.reasons-list li {
+  font-size: 12px;
+  color: #3d4466;
+  padding: 4px 8px 4px 10px;
+  background: #f5f6fa;
+  border-radius: 5px;
+  border-left: 3px solid #f59e0b;
+  line-height: 1.4;
+}
+
+.reason-safe { border-left-color: #10b981; }
+.reason-phishing { border-left-color: #ef4444; }
+
+.reasons-empty { font-size: 12px; color: #6b7280; }
+
+/* ─── Error ────────────────────────────────────────────── */
+.error-box {
+  background: #fff0f0;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #991b1b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ─── Loading ──────────────────────────────────────────── */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #dde1f0;
+  border-top-color: #4361ee;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Footer ────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #aab0c8;
+  padding: 6px 14px 10px;
+}

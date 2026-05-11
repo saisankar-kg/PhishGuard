@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">PhishGuard</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- URL display -->
+    <div class="url-box" id="url-box">
+      <span class="url-label">Current URL</span>
+      <span class="url-text" id="url-display">Loading…</span>
+    </div>
+
+    <!-- Scan button -->
+    <button class="scan-btn" id="scan-btn">Scan This URL</button>
+
+    <!-- Result card — hidden until scan runs -->
+    <div class="result-card hidden" id="result-card">
+
+      <div class="result-header">
+        <div class="verdict-badge" id="verdict-badge">—</div>
+        <div class="score-ring" id="score-ring">
+          <span class="score-value" id="score-value">—</span>
+          <span class="score-label">/ 100</span>
+        </div>
+      </div>
+
+      <!-- Reason list -->
+      <div class="reasons-section" id="reasons-section">
+        <p class="reasons-title">Why this score?</p>
+        <ul class="reasons-list" id="reasons-list"></ul>
+        <p class="reasons-empty hidden" id="reasons-empty">No specific risk signals detected.</p>
+      </div>
+
+    </div>
+
+    <!-- Error state -->
+    <div class="error-box hidden" id="error-box">
+      <span id="error-msg"></span>
+    </div>
+
+    <!-- Loading state -->
+    <div class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <span>Analysing…</span>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>PhishGuard v1.0 &nbsp;·&nbsp; Heuristic engine</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
